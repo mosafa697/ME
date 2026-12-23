@@ -11,12 +11,12 @@ Work through one step at a time. For each step: implement only its scope, run th
 - [x] Apply the supplied colors, Bricolage Grotesque / IBM Plex Sans typography, light/dark mode, and reduced-motion behavior.
 - [x] Review the generated static output and commit as `defb7ef`.
 
-## Step 2 — Contentful foundation (in progress)
+## Step 2 — Contentful foundation (done)
 
-- [ ] Add typed, server-only Contentful access for build-time static generation; read credentials from environment variables and document required variables without committing secrets.
-- [ ] Support the supplied `Profile`, `Project` (`title`, `slug`, `description`, `cover`, `links`), and `BlogPost` (`title`, `slug`, `date`, `body`) models.
-- [ ] Keep unspecified Profile fields and cover/link/body shapes as validated Contentful JSON; do not infer field names or object structures.
-- [ ] Review, commit, then mark done with the commit hash.
+- [x] Add typed, server-only Contentful access for build-time static generation; read credentials from environment variables and document required variables without committing secrets.
+- [x] Support the supplied `Profile`, `Project` (`title`, `slug`, `description`, `cover`, `links`), and `BlogPost` (`title`, `slug`, `date`, `body`) models.
+- [x] Keep unspecified Profile fields and cover/link/body shapes as validated Contentful JSON; do not infer field names or object structures.
+- [x] Review and commit as `7e9052c`.
 
 ## Step 3 — Profile and all selected case studies (pending)
 
