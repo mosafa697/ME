@@ -8,8 +8,13 @@ export type ContentfulValue =
   | readonly ContentfulValue[]
   | { readonly [key: string]: ContentfulValue };
 
-export type ContentfulFields = Readonly<Record<string, ContentfulValue>>;
-export type ProfileFields = ContentfulFields;
+export type ContentfulObject = Readonly<Record<string, ContentfulValue>>;
+
+export interface ContentfulRichTextDocument {
+  nodeType: "document";
+  data: ContentfulObject;
+  content: readonly ContentfulValue[];
+}
 
 export interface ContentfulEntry<TFields extends object> {
   sys: {
@@ -18,19 +23,38 @@ export interface ContentfulEntry<TFields extends object> {
   fields: TFields;
 }
 
+export interface ProfileFields {
+  name: string;
+  title: string;
+  company: string;
+  location: string;
+  statement: string;
+  yearsExperience: string;
+  email: string;
+  githubUrl?: string;
+  linkedinUrl?: string;
+  cvFile?: ContentfulValue;
+}
+
 export interface ProjectFields {
   title: string;
   slug: string;
-  description: ContentfulValue;
+  description: ContentfulRichTextDocument;
   cover?: ContentfulValue;
-  links?: ContentfulValue;
+  links?: ContentfulObject;
+  context?: ContentfulRichTextDocument;
+  role?: string;
+  decisions?: ContentfulRichTextDocument;
+  architecture?: ContentfulObject;
+  stack?: readonly string[];
+  outcome?: ContentfulRichTextDocument;
 }
 
 export interface BlogPostFields {
   title: string;
   slug: string;
   date: string;
-  body: ContentfulValue;
+  body: ContentfulRichTextDocument;
 }
 
 type ContentfulModel = "Profile" | "Project" | "BlogPost";
@@ -63,6 +87,18 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+function isContentfulObject(
+  value: ContentfulValue,
+): value is ContentfulObject {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isContentfulArray(
+  value: ContentfulValue,
+): value is readonly ContentfulValue[] {
+  return Array.isArray(value);
+}
+
 function parseContentfulValue(value: unknown, fieldName: string): ContentfulValue {
   if (
     value === null ||
@@ -92,15 +128,36 @@ function parseContentfulValue(value: unknown, fieldName: string): ContentfulValu
   throw new Error(`Unsupported Contentful value at ${fieldName}.`);
 }
 
-function parseFieldsRecord(value: unknown, modelName: ContentfulModel) {
-  if (!isRecord(value)) {
-    throw new Error(`Contentful ${modelName} entry has invalid fields.`);
+function parseRichTextDocument(
+  value: unknown,
+  fieldName: string,
+): ContentfulRichTextDocument {
+  const parsed = parseContentfulValue(value, fieldName);
+
+  if (
+    !isContentfulObject(parsed) ||
+    parsed.nodeType !== "document" ||
+    !isContentfulObject(parsed.data) ||
+    !isContentfulArray(parsed.content)
+  ) {
+    throw new Error(`Contentful field ${fieldName} must be a Rich Text document.`);
   }
 
-  const parsed: Record<string, ContentfulValue> = {};
+  return {
+    nodeType: "document",
+    data: parsed.data,
+    content: parsed.content,
+  };
+}
 
-  for (const [key, fieldValue] of Object.entries(value)) {
-    parsed[key] = parseContentfulValue(fieldValue, `${modelName}.${key}`);
+function parseContentfulObject(
+  value: unknown,
+  fieldName: string,
+): ContentfulObject {
+  const parsed = parseContentfulValue(value, fieldName);
+
+  if (!isContentfulObject(parsed)) {
+    throw new Error(`Contentful field ${fieldName} must be an Object.`);
   }
 
   return parsed;
@@ -120,6 +177,26 @@ function requiredStringField(
   return value;
 }
 
+function optionalStringField(
+  fields: Record<string, unknown>,
+  name: string,
+  modelName: ContentfulModel,
+): string | undefined {
+  const value = fields[name];
+
+  if (value === undefined) {
+    return undefined;
+  }
+
+  if (typeof value !== "string" || value.trim() === "") {
+    throw new Error(
+      `Contentful ${modelName} field ${name} must be a non-empty string.`,
+    );
+  }
+
+  return value;
+}
+
 function optionalContentfulField(
   fields: Record<string, unknown>,
   name: string,
@@ -132,8 +209,68 @@ function optionalContentfulField(
   return parseContentfulValue(fields[name], `${modelName}.${name}`);
 }
 
+function optionalRichTextField(
+  fields: Record<string, unknown>,
+  name: string,
+  modelName: ContentfulModel,
+): ContentfulRichTextDocument | undefined {
+  if (fields[name] === undefined) {
+    return undefined;
+  }
+
+  return parseRichTextDocument(fields[name], `${modelName}.${name}`);
+}
+
+function optionalObjectField(
+  fields: Record<string, unknown>,
+  name: string,
+  modelName: ContentfulModel,
+): ContentfulObject | undefined {
+  if (fields[name] === undefined) {
+    return undefined;
+  }
+
+  return parseContentfulObject(fields[name], `${modelName}.${name}`);
+}
+
+function optionalStringListField(
+  fields: Record<string, unknown>,
+  name: string,
+  modelName: ContentfulModel,
+): readonly string[] | undefined {
+  const value = fields[name];
+
+  if (value === undefined) {
+    return undefined;
+  }
+
+  if (
+    !Array.isArray(value) ||
+    value.some((item) => typeof item !== "string" || item.trim() === "")
+  ) {
+    throw new Error(`Contentful ${modelName} field ${name} must be a list of strings.`);
+  }
+
+  return value;
+}
+
 function parseProfileFields(value: unknown): ProfileFields {
-  return parseFieldsRecord(value, "Profile");
+  if (!isRecord(value)) {
+    throw new Error("Contentful Profile entry has invalid fields.");
+  }
+
+  return {
+    name: requiredStringField(value, "name", "Profile"),
+    title: requiredStringField(value, "title", "Profile"),
+    company: requiredStringField(value, "company", "Profile"),
+    location: requiredStringField(value, "location", "Profile"),
+    statement: requiredStringField(value, "statement", "Profile"),
+    yearsExperience: requiredStringField(value, "yearsExperience", "Profile"),
+    email: requiredStringField(value, "email", "Profile"),
+    githubUrl: optionalStringField(value, "githubUrl", "Profile"),
+    linkedinUrl: optionalStringField(value, "linkedinUrl", "Profile"),
+    cvFile: optionalContentfulField(value, "cvFile", "Profile"),
+  };
 }
 
 function parseProjectFields(value: unknown): ProjectFields {
@@ -144,9 +281,18 @@ function parseProjectFields(value: unknown): ProjectFields {
   return {
     title: requiredStringField(value, "title", "Project"),
     slug: requiredStringField(value, "slug", "Project"),
-    description: parseContentfulValue(value.description, "Project.description"),
+    description: parseRichTextDocument(
+      value.description,
+      "Project.description",
+    ),
     cover: optionalContentfulField(value, "cover", "Project"),
-    links: optionalContentfulField(value, "links", "Project"),
+    links: optionalObjectField(value, "links", "Project"),
+    context: optionalRichTextField(value, "context", "Project"),
+    role: optionalStringField(value, "role", "Project"),
+    decisions: optionalRichTextField(value, "decisions", "Project"),
+    architecture: optionalObjectField(value, "architecture", "Project"),
+    stack: optionalStringListField(value, "stack", "Project"),
+    outcome: optionalRichTextField(value, "outcome", "Project"),
   };
 }
 
@@ -159,7 +305,7 @@ function parseBlogPostFields(value: unknown): BlogPostFields {
     title: requiredStringField(value, "title", "BlogPost"),
     slug: requiredStringField(value, "slug", "BlogPost"),
     date: requiredStringField(value, "date", "BlogPost"),
-    body: parseContentfulValue(value.body, "BlogPost.body"),
+    body: parseRichTextDocument(value.body, "BlogPost.body"),
   };
 }
 

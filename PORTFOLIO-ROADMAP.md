@@ -1,6 +1,6 @@
 # Portfolio delivery checklist
 
-Work through one step at a time. For each step: implement only its scope, run the relevant checks, review the diff and preview, commit the change, then mark the step done here with its commit hash. Stop after Step 1 for Mostafa's review before starting Step 2.
+Work through one step at a time. For each step: implement only its scope, run the relevant checks, review the diff and preview, commit the change, then mark the step done here with its commit hash. Stop after each step for Mostafa's review before starting the next.
 
 ## Step 1 — Hero and EMS architecture-map draft (done)
 
@@ -18,22 +18,29 @@ Work through one step at a time. For each step: implement only its scope, run th
 - [x] Keep unspecified Profile fields and cover/link/body shapes as validated Contentful JSON; do not infer field names or object structures.
 - [x] Review and commit as `7e9052c`.
 
-## Step 3 — Profile and all selected case studies (pending)
+## Step 3 — Approved Contentful schema contract (in progress)
 
-- [ ] Load the profile and selected projects from Contentful.
-- [ ] Confirm how `Project` will represent case-study context, role, architecture, decisions, stack, and outcome before adding or assuming fields.
+- [ ] Type the approved Profile fields: name, title, company, location, statement, yearsExperience, email, githubUrl, linkedinUrl, and cvFile.
+- [ ] Type Project core and case-study fields without inventing project content.
+- [ ] Type `BlogPost.body` as Contentful Rich Text and document the draft field types.
+- [ ] Set draft Content Type IDs in `.env.example`; keep real credentials private.
+- [ ] Review, commit, then mark done with the commit hash.
+
+## Step 4 — Profile and all selected case studies (pending)
+
+- [ ] Load Profile and Project entries from Contentful after models and entries exist.
 - [ ] Include Speero's auto-parts e-commerce revamp (multi-tenant, modular Laravel); EMS (real-time conference analytics, Laravel, Vue, including work for EFG Hermes Conferences); E-Lawyer (secure attorney-client platform, Laravel, Vue); and the podcast platform (Node.js, MongoDB, REST APIs, Docker).
 - [ ] Ask Mostafa to confirm each project's real components and request flow before drawing its map.
 - [ ] Label missing roles, decisions, architecture, and outcomes as pending rather than inventing details or metrics.
 - [ ] Review, commit, then mark done with the commit hash.
 
-## Step 4 — Additional projects (pending)
+## Step 5 — Additional projects (pending)
 
 - [ ] Include Telgani Car Rental (part-time, Laravel 10), azkar, jobify, Task Management System, and ACL system.
 - [ ] Use provided links only; request missing repository URLs.
 - [ ] Review, commit, then mark done with the commit hash.
 
-## Step 5 — Experience timeline (pending)
+## Step 6 — Experience timeline (pending)
 
 - [ ] Add VOIS — Senior Full Stack Engineer, Feb 2026 to present.
 - [ ] Add Wakeb — Backend Developer, Jun 2025 to Feb 2026.
@@ -42,7 +49,7 @@ Work through one step at a time. For each step: implement only its scope, run th
 - [ ] Add IKEN Technology — Full Stack Developer, Sep 2019 to May 2020.
 - [ ] Review, commit, then mark done with the commit hash.
 
-## Step 6 — Skills, education, and certificate (pending)
+## Step 7 — Skills, education, and certificate (pending)
 
 - [ ] Add Backend: Laravel, Node.js, Express; Frontend: React, Vue; Languages: JavaScript, PHP, Java.
 - [ ] Add Data: MySQL, PostgreSQL, SQL Server, MongoDB; Tools: Git, Docker, Windows Server.
@@ -51,29 +58,29 @@ Work through one step at a time. For each step: implement only its scope, run th
 - [ ] Add Software Architecture Essentials certificate.
 - [ ] Review, commit, then mark done with the commit hash.
 
-## Step 7 — Contact and profile links (pending)
+## Step 8 — Contact and profile links (pending)
 
 - [ ] Add the supplied email and confirmed GitHub, LinkedIn, and CV links.
 - [ ] Keep missing links visibly pending; never point to fabricated URLs or a nonexistent CV file.
 - [ ] Review, commit, then mark done with the commit hash.
 
-## Step 8 — Contentful blog (pending)
+## Step 9 — Contentful blog (pending)
 
 - [ ] Generate a static blog index and post pages from Contentful `BlogPost` entries (`title`, `slug`, `date`, `body`).
 - [ ] Review, commit, then mark done with the commit hash.
 
-## Step 9 — Full-site accessibility and responsive review (pending)
+## Step 10 — Full-site accessibility and responsive review (pending)
 
 - [ ] Verify keyboard operation and text alternatives for every confirmed request path.
 - [ ] Check mobile layouts, color contrast in both themes, and reduced-motion behavior; keep motion limited to user-triggered map paths.
 - [ ] Review, commit, then mark done with the commit hash.
 
-## Step 10 — SEO and social sharing (pending)
+## Step 11 — SEO and social sharing (pending)
 
 - [ ] Complete page metadata and add a social-share image without exposing private client information.
 - [ ] Review, commit, then mark done with the commit hash.
 
-## Step 11 — Final verification (pending)
+## Step 12 — Final verification (pending)
 
 - [ ] Run lint and production static-export build; verify generated pages and assets.
 - [ ] Review the complete site and commit any final scoped fixes; mark done with the commit hash.
