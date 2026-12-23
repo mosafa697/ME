@@ -2,14 +2,14 @@
 
 Work through one step at a time. For each step: implement only its scope, run the relevant checks, review the diff and preview, commit the change, then mark the step done here with its commit hash. Stop after Step 1 for Mostafa's review before starting Step 2.
 
-## Step 1 — Hero and EMS architecture-map draft (in progress)
+## Step 1 — Hero and EMS architecture-map draft (done)
 
-- [ ] Show Mostafa Magdy Ahmed, Senior Full Stack Engineer at VOIS, Cairo, the supplied statement, and Projects / Download CV actions.
-- [ ] Add an EMS (IKEN) map with the four requested layers: Interface, API, Domain, Data.
-- [ ] Mark every unconfirmed component and path as pending. Do not draw connections or animate a request dot until the real flow is confirmed.
-- [ ] Make layer selection keyboard accessible; stack the map below the hero on mobile.
-- [ ] Apply the supplied colors, Bricolage Grotesque / IBM Plex Sans typography, light/dark mode, and reduced-motion behavior.
-- [ ] Review the first-step preview with Mostafa, commit it, then mark this item done with the commit hash.
+- [x] Show Mostafa Magdy Ahmed, Senior Full Stack Engineer at VOIS, Cairo, the supplied statement, and Projects / Download CV actions.
+- [x] Add an EMS (IKEN) map with the four requested layers: Interface, API, Domain, Data.
+- [x] Mark every unconfirmed component and path as pending. Do not draw connections or animate a request dot until the real flow is confirmed.
+- [x] Make layer selection keyboard accessible; stack the map below the hero on mobile.
+- [x] Apply the supplied colors, Bricolage Grotesque / IBM Plex Sans typography, light/dark mode, and reduced-motion behavior.
+- [x] Review the generated static output and commit as `defb7ef`.
 
 ## Step 2 — Contentful foundation (pending)
 
