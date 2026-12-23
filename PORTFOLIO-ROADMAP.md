@@ -11,16 +11,17 @@ Work through one step at a time. For each step: implement only its scope, run th
 - [x] Apply the supplied colors, Bricolage Grotesque / IBM Plex Sans typography, light/dark mode, and reduced-motion behavior.
 - [x] Review the generated static output and commit as `defb7ef`.
 
-## Step 2 — Contentful foundation (pending)
+## Step 2 — Contentful foundation (in progress)
 
 - [ ] Add typed, server-only Contentful access for build-time static generation; read credentials from environment variables and document required variables without committing secrets.
 - [ ] Support the supplied `Profile`, `Project` (`title`, `slug`, `description`, `cover`, `links`), and `BlogPost` (`title`, `slug`, `date`, `body`) models.
-- [ ] Confirm how `Project` will represent case-study context, role, architecture, decisions, stack, and outcome before adding or assuming fields.
+- [ ] Keep unspecified Profile fields and cover/link/body shapes as validated Contentful JSON; do not infer field names or object structures.
 - [ ] Review, commit, then mark done with the commit hash.
 
 ## Step 3 — Profile and all selected case studies (pending)
 
 - [ ] Load the profile and selected projects from Contentful.
+- [ ] Confirm how `Project` will represent case-study context, role, architecture, decisions, stack, and outcome before adding or assuming fields.
 - [ ] Include Speero's auto-parts e-commerce revamp (multi-tenant, modular Laravel); EMS (real-time conference analytics, Laravel, Vue, including work for EFG Hermes Conferences); E-Lawyer (secure attorney-client platform, Laravel, Vue); and the podcast platform (Node.js, MongoDB, REST APIs, Docker).
 - [ ] Ask Mostafa to confirm each project's real components and request flow before drawing its map.
 - [ ] Label missing roles, decisions, architecture, and outcomes as pending rather than inventing details or metrics.
