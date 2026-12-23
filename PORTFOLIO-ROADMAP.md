@@ -18,13 +18,13 @@ Work through one step at a time. For each step: implement only its scope, run th
 - [x] Keep unspecified Profile fields and cover/link/body shapes as validated Contentful JSON; do not infer field names or object structures.
 - [x] Review and commit as `7e9052c`.
 
-## Step 3 — Approved Contentful schema contract (in progress)
+## Step 3 — Approved Contentful schema contract (done)
 
-- [ ] Type the approved Profile fields: name, title, company, location, statement, yearsExperience, email, githubUrl, linkedinUrl, and cvFile.
-- [ ] Type Project core and case-study fields without inventing project content.
-- [ ] Type `BlogPost.body` as Contentful Rich Text and document the draft field types.
-- [ ] Set draft Content Type IDs in `.env.example`; keep real credentials private.
-- [ ] Review, commit, then mark done with the commit hash.
+- [x] Type the approved Profile fields: name, title, company, location, statement, yearsExperience, email, githubUrl, linkedinUrl, and cvFile.
+- [x] Type Project core and case-study fields without inventing project content.
+- [x] Type `BlogPost.body` as Contentful Rich Text and document the draft field types.
+- [x] Set draft Content Type IDs in `.env.example`; keep real credentials private.
+- [x] Review and commit as `3dfc6b1`.
 
 ## Step 4 — Profile and all selected case studies (pending)
 
