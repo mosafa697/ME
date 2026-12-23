@@ -1,24 +1,75 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8f7f2;
-  --foreground: #1d2826;
+  color-scheme: light;
+  --page: #eef1f4;
+  --surface: #f8fafc;
+  --ink: #14213d;
+  --secondary: #4a5568;
+  --line: #d4dbe4;
+  --link: #2447d6;
+  --amber: #f2a900;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-secondary: var(--secondary);
+  --color-line: var(--line);
+  --color-link: var(--link);
+  --color-amber: var(--amber);
+  --font-sans: var(--font-ibm-plex);
+  --font-heading: var(--font-bricolage);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #14213d;
+  --surface: #1b2a48;
+  --ink: #eef1f4;
+  --secondary: #c0c9d8;
+  --line: #35445f;
+  --link: #9db1ff;
+  --amber: #f2a900;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --page: #14213d;
+    --surface: #1b2a48;
+    --ink: #eef1f4;
+    --secondary: #c0c9d8;
+    --line: #35445f;
+    --link: #9db1ff;
+  }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-bricolage), sans-serif;
+  letter-spacing: -0.035em;
 }
 
 ::selection {
-  background: #c7f27c;
-  color: #1d2826;
+  background: var(--link);
+  color: var(--page);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

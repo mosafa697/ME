@@ -1,30 +1,31 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const heading = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const body = IBM_Plex_Sans({
+  variable: "--font-ibm-plex",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Mostafa Magdy | Portfolio",
+  title: "Mostafa Magdy Ahmed | Senior Full Stack Engineer",
   description:
-    "Selected work, experiments, and ideas by Mostafa Magdy.",
+    "Mostafa Magdy Ahmed is a Senior Full Stack Engineer at VOIS in Cairo, Egypt. He builds scalable, modular backends and the interfaces on top of them.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
+      suppressHydrationWarning
+      className={`${heading.variable} ${body.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full bg-page font-sans text-ink">{children}</body>
     </html>
   );
 }
