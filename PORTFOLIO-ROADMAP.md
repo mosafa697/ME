@@ -64,9 +64,9 @@ Work through one step at a time. For each step: implement only its scope, run th
 - [ ] Keep missing links visibly pending; never point to fabricated URLs or a nonexistent CV file.
 - [ ] Review, commit, then mark done with the commit hash.
 
-## Step 9 — Contentful blog (pending)
+## Step 9 — Optional Contentful blog (deferred; no posts yet)
 
-- [ ] Generate a static blog index and post pages from Contentful `BlogPost` entries (`title`, `slug`, `date`, `body`).
+- [ ] Only when blog posts are available, generate a static blog index and post pages from Contentful `BlogPost` entries (`title`, `slug`, `date`, `body`); no BlogPost model, entries, or environment variable are required for the portfolio until then.
 - [ ] Review, commit, then mark done with the commit hash.
 
 ## Step 10 — Full-site accessibility and responsive review (pending)

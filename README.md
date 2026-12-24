@@ -15,15 +15,15 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Contentful
 
-Contentful access is isolated to `lib/contentful.ts` and runs on the server. The helper supports `Profile`, `Project`, and `BlogPost` entries and uses the Content Delivery API with build-time caching, ready for static export. The current page does not call Contentful yet; Step 4 will connect entries after the models and content are published.
+Contentful access is isolated to `lib/contentful.ts` and runs on the server. The helper supports `Profile`, `Project`, and optionally `BlogPost` entries and uses the Content Delivery API with build-time caching, ready for static export. Blog content is not needed or fetched unless the blog is added later. The current page does not call Contentful yet; Step 4 will connect Profile and Project entries after they are published.
 
-Copy `.env.example` to `.env.local` and fill in the Space ID and Delivery API token. The draft Content Type IDs are `profile`, `project`, and `blogPost`; create the Contentful models with those IDs or change the environment values to match. `CONTENTFUL_ENVIRONMENT` defaults to `master`. Keep `.env.local` private, never prefix the token with `NEXT_PUBLIC_`, and configure the same variables in the build environment before enabling CMS-backed pages. Static content updates when the site is rebuilt.
+Copy `.env.example` to `.env.local` and fill in the Space ID and Delivery API token. The draft required Content Type IDs are `profile` and `project`; create the Contentful models with those IDs or change the environment values to match. `CONTENTFUL_BLOG_POST_CONTENT_TYPE_ID` is optional and is only needed if blog content is added later. `CONTENTFUL_ENVIRONMENT` defaults to `master`. Keep `.env.local` private, never prefix the token with `NEXT_PUBLIC_`, and configure the same required variables in the build environment before enabling CMS-backed pages. Static content updates when the site is rebuilt.
 
 The approved draft schema is:
 
 - `Profile`: `name`, `title`, `company`, `location`, `statement`, `yearsExperience` (short text, e.g. `5+`), `email`, optional `githubUrl`, `linkedinUrl`, and `cvFile` (asset).
 - `Project`: `title`, `slug`, `description` (Rich Text), `cover` (asset), `links` (Object), plus `context` (Rich Text), `role` (short text), `decisions` (Rich Text), `architecture` (Object), `stack` (short-text list), and `outcome` (Rich Text).
-- `BlogPost`: `title`, `slug`, `date` (date), and `body` (Rich Text).
+- Optional `BlogPost` (only when publishing blogs): `title`, `slug`, `date` (date), and `body` (Rich Text).
 
 Rich Text, assets, links, and architecture are preserved as Contentful JSON by the client. Architecture field values must contain only components and paths confirmed by Mostafa.
 
