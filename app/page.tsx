@@ -1,7 +1,19 @@
 import { HeroMap } from "./hero-map";
+import { ProjectList } from "./project-list";
 import { ThemeToggle } from "./theme-toggle";
+import { getProfiles, getProjects } from "../lib/contentful";
 
-export default function Home() {
+export default async function Home() {
+  const [profiles, projects] = await Promise.all([getProfiles(), getProjects()]);
+
+  if (profiles.length !== 1) {
+    throw new Error(
+      `Expected exactly one published Contentful Profile entry; received ${profiles.length}.`,
+    );
+  }
+
+  const profile = profiles[0].fields;
+
   return (
     <main className="min-h-screen">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
@@ -23,30 +35,27 @@ export default function Home() {
         >
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-secondary">
-              Senior Full Stack Engineer · VOIS · Cairo, Egypt
+              {profile.company} · {profile.location}
             </p>
             <h1
               id="hero-title"
               className="mt-5 max-w-2xl text-5xl font-semibold leading-[1.02] text-ink sm:text-6xl lg:text-7xl"
             >
-              Mostafa Magdy Ahmed
+              {profile.name}
             </h1>
             <p className="mt-5 text-xl font-medium text-link sm:text-2xl">
-              Senior Full Stack Engineer
+              {profile.title}
             </p>
             <p className="mt-7 max-w-xl text-lg leading-8 text-secondary">
-              I build scalable, modular backends and the interfaces on top of
-              them.
+              {profile.statement}
             </p>
             <p className="mt-4 max-w-xl leading-7 text-secondary">
-              5+ years building applications across e-commerce, event
-              management, and legal tech, with Laravel and Node.js backends and
-              React and Vue frontends.
+              Experience: {profile.yearsExperience}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
-                href="#project-map"
+                href="#projects"
                 className="inline-flex min-h-12 items-center justify-center rounded-md bg-link px-5 font-medium text-page transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
               >
                 Projects
@@ -68,6 +77,8 @@ export default function Home() {
 
           <HeroMap />
         </section>
+
+        <ProjectList projects={projects} />
 
         <footer className="border-t border-line py-5 text-xs text-secondary">
           EMS architecture is a draft. No system components or request flow are
