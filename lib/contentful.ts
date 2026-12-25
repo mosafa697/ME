@@ -224,6 +224,32 @@ function optionalStringField(
   return value;
 }
 
+function optionalHttpUrlField(
+  fields: Record<string, unknown>,
+  name: string,
+  modelName: ContentfulModel,
+): string | undefined {
+  const value = optionalStringField(fields, name, modelName);
+  if (value === undefined) {
+    return undefined;
+  }
+
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    throw new Error(`Contentful ${modelName} field ${name} must be a valid URL.`);
+  }
+
+  if (url.protocol !== "https:" && url.protocol !== "http:") {
+    throw new Error(
+      `Contentful ${modelName} field ${name} must use HTTP or HTTPS.`,
+    );
+  }
+
+  return url.toString();
+}
+
 function optionalContentfulField(
   fields: Record<string, unknown>,
   name: string,
@@ -316,8 +342,8 @@ function parseProfileFields(value: unknown): ProfileFields {
     statement: requiredStringField(value, "statement", "Profile"),
     yearsExperience: requiredStringField(value, "yearsExperience", "Profile"),
     email: requiredStringField(value, "email", "Profile"),
-    githubUrl: optionalStringField(value, "githubUrl", "Profile"),
-    linkedinUrl: optionalStringField(value, "linkedinUrl", "Profile"),
+    githubUrl: optionalHttpUrlField(value, "githubUrl", "Profile"),
+    linkedinUrl: optionalHttpUrlField(value, "linkedinUrl", "Profile"),
     cvFile: optionalContentfulField(value, "cvFile", "Profile"),
   };
 }

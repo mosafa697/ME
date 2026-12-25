@@ -33,7 +33,7 @@ export default async function Home() {
   return (
     <main className="min-h-screen">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <header className="flex items-center justify-between border-b border-line py-5">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line py-4">
           <a
             href="#home"
             aria-label="Mostafa Magdy Ahmed, home"
@@ -41,6 +41,28 @@ export default async function Home() {
           >
             MMA<span className="text-secondary">.DEV</span>
           </a>
+          <nav
+            aria-label="Main navigation"
+            className="order-3 w-full sm:order-none sm:w-auto"
+          >
+            <ul className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              {[
+                { href: "#experience", label: "Experience" },
+                { href: "#projects", label: "Projects" },
+                { href: "#skills", label: "Skills" },
+                { href: "#contact", label: "Contact" },
+              ].map(({ href, label }) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    className="inline-flex min-h-10 items-center rounded-md px-2 text-sm text-secondary transition-colors hover:text-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <ThemeToggle />
         </header>
 
@@ -123,8 +145,79 @@ export default async function Home() {
           certificates={certificates}
         />
 
-        <footer className="border-t border-line py-5 text-xs text-secondary">
-          Career history is based on the approved portfolio roadmap.
+        <footer
+          id="contact"
+          aria-labelledby="contact-title"
+          className="border-t border-line py-10 sm:py-12"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-8">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-secondary">
+                Contact
+              </p>
+              <h2 id="contact-title" className="mt-2 text-2xl font-semibold">
+                Let&apos;s connect
+              </h2>
+              <a
+                href={`mailto:${profile.email}`}
+                className="mt-3 inline-flex min-h-10 items-center text-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+              >
+                {profile.email}
+              </a>
+            </div>
+
+            <nav aria-label="Contact and page links">
+              <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                {profile.githubUrl && (
+                  <li>
+                    <a
+                      href={profile.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-10 items-center text-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+                    >
+                      GitHub
+                    </a>
+                  </li>
+                )}
+                {profile.linkedinUrl && (
+                  <li>
+                    <a
+                      href={profile.linkedinUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-10 items-center text-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+                    >
+                      LinkedIn
+                    </a>
+                  </li>
+                )}
+                {cvUrl && (
+                  <li>
+                    <a
+                      href={cvUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-10 items-center text-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+                    >
+                      CV
+                    </a>
+                  </li>
+                )}
+                <li>
+                  <a
+                    href="#home"
+                    className="inline-flex min-h-10 items-center text-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+                  >
+                    Back to top
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+          <p className="mt-8 border-t border-line pt-4 text-xs text-secondary">
+            © {new Date().getFullYear()} {profile.name}
+          </p>
         </footer>
       </div>
     </main>
