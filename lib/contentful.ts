@@ -57,7 +57,31 @@ export interface BlogPostFields {
   body: ContentfulRichTextDocument;
 }
 
-type ContentfulModel = "Profile" | "Project" | "BlogPost";
+export interface SkillGroupFields {
+  title: string;
+  items: readonly string[];
+  order: number;
+}
+
+export interface EducationFields {
+  degree: string;
+  institution: string;
+  startYear: number;
+  endYear: number;
+  detail?: string;
+}
+
+export interface CertificateFields {
+  title: string;
+}
+
+type ContentfulModel =
+  | "Profile"
+  | "Project"
+  | "BlogPost"
+  | "SkillGroup"
+  | "Education"
+  | "Certificate";
 type ContentfulPage = {
   items: unknown[];
   total: number;
@@ -68,6 +92,9 @@ const contentTypeIdEnvironmentVariables: Record<ContentfulModel, string> = {
   Profile: "CONTENTFUL_PROFILE_CONTENT_TYPE_ID",
   Project: "CONTENTFUL_PROJECT_CONTENT_TYPE_ID",
   BlogPost: "CONTENTFUL_BLOG_POST_CONTENT_TYPE_ID",
+  SkillGroup: "CONTENTFUL_SKILL_GROUP_CONTENT_TYPE_ID",
+  Education: "CONTENTFUL_EDUCATION_CONTENT_TYPE_ID",
+  Certificate: "CONTENTFUL_CERTIFICATE_CONTENT_TYPE_ID",
 };
 
 const entriesPerPage = 1000;
@@ -254,6 +281,20 @@ function optionalStringListField(
   return value;
 }
 
+function requiredNumberField(
+  fields: Record<string, unknown>,
+  name: string,
+  modelName: ContentfulModel,
+): number {
+  const value = fields[name];
+
+  if (typeof value !== "number" || !Number.isFinite(value)) {
+    throw new Error(`Contentful ${modelName} entry is missing its ${name} field.`);
+  }
+
+  return value;
+}
+
 function parseProfileFields(value: unknown): ProfileFields {
   if (!isRecord(value)) {
     throw new Error("Contentful Profile entry has invalid fields.");
@@ -309,6 +350,42 @@ function parseBlogPostFields(value: unknown): BlogPostFields {
   };
 }
 
+function parseSkillGroupFields(value: unknown): SkillGroupFields {
+  if (!isRecord(value)) {
+    throw new Error("Contentful SkillGroup entry has invalid fields.");
+  }
+
+  return {
+    title: requiredStringField(value, "title", "SkillGroup"),
+    items: optionalStringListField(value, "items", "SkillGroup") ?? [],
+    order: requiredNumberField(value, "order", "SkillGroup"),
+  };
+}
+
+function parseEducationFields(value: unknown): EducationFields {
+  if (!isRecord(value)) {
+    throw new Error("Contentful Education entry has invalid fields.");
+  }
+
+  return {
+    degree: requiredStringField(value, "degree", "Education"),
+    institution: requiredStringField(value, "institution", "Education"),
+    startYear: requiredNumberField(value, "startYear", "Education"),
+    endYear: requiredNumberField(value, "endYear", "Education"),
+    detail: optionalStringField(value, "detail", "Education"),
+  };
+}
+
+function parseCertificateFields(value: unknown): CertificateFields {
+  if (!isRecord(value)) {
+    throw new Error("Contentful Certificate entry has invalid fields.");
+  }
+
+  return {
+    title: requiredStringField(value, "title", "Certificate"),
+  };
+}
+
 function parseCollection(value: unknown, modelName: ContentfulModel): ContentfulPage {
   if (!isRecord(value) || !Array.isArray(value.items)) {
     throw new Error(`Contentful ${modelName} response has an invalid items list.`);
@@ -351,15 +428,28 @@ async function fetchPage(
   const accessToken = requiredEnvironmentVariable("CONTENTFUL_DELIVERY_TOKEN");
   const environment =
     process.env.CONTENTFUL_ENVIRONMENT?.trim() || "master";
-  const contentTypeId = requiredEnvironmentVariable(
-    contentTypeIdEnvironmentVariables[modelName],
-  );
+  const contentTypeIdName = contentTypeIdEnvironmentVariables[modelName];
+  const configuredContentTypeId = process.env[contentTypeIdName]?.trim();
+  const optionalModel = [
+    "BlogPost",
+    "SkillGroup",
+    "Education",
+    "Certificate",
+  ].includes(modelName);
+
+  if (!configuredContentTypeId) {
+    if (optionalModel) {
+      return { items: [], total: 0 };
+    }
+    throw new Error(`Missing required environment variable: ${contentTypeIdName}`);
+  }
+
   const url = new URL(
     `/spaces/${encodeURIComponent(spaceId)}/environments/${encodeURIComponent(environment)}/entries`,
     contentfulApiUrl,
   );
 
-  url.searchParams.set("content_type", contentTypeId);
+  url.searchParams.set("content_type", configuredContentTypeId);
   url.searchParams.set("limit", String(entriesPerPage));
   url.searchParams.set("skip", String(skip));
   url.searchParams.set("include", "0");
@@ -420,4 +510,18 @@ export function getProjects(): Promise<ContentfulEntry<ProjectFields>[]> {
 
 export function getBlogPosts(): Promise<ContentfulEntry<BlogPostFields>[]> {
   return getEntries("BlogPost", parseBlogPostFields);
+}
+
+export function getSkillGroups(): Promise<ContentfulEntry<SkillGroupFields>[]> {
+  return getEntries("SkillGroup", parseSkillGroupFields);
+}
+
+export function getEducation(): Promise<ContentfulEntry<EducationFields>[]> {
+  return getEntries("Education", parseEducationFields);
+}
+
+export function getCertificates(): Promise<
+  ContentfulEntry<CertificateFields>[]
+> {
+  return getEntries("Certificate", parseCertificateFields);
 }

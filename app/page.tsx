@@ -1,10 +1,24 @@
 import { ExperienceTimeline } from "./experience-timeline";
 import { ProjectList } from "./project-list";
+import { SkillsAndCredentials } from "./skills-and-credentials";
 import { ThemeToggle } from "./theme-toggle";
-import { getProfiles, getProjects } from "../lib/contentful";
+import {
+  getCertificates,
+  getEducation,
+  getProfiles,
+  getProjects,
+  getSkillGroups,
+} from "../lib/contentful";
 
 export default async function Home() {
-  const [profiles, projects] = await Promise.all([getProfiles(), getProjects()]);
+  const [profiles, projects, skillGroups, education, certificates] =
+    await Promise.all([
+      getProfiles(),
+      getProjects(),
+      getSkillGroups(),
+      getEducation(),
+      getCertificates(),
+    ]);
 
   if (profiles.length !== 1) {
     throw new Error(
@@ -79,6 +93,12 @@ export default async function Home() {
         </section>
 
         <ProjectList projects={projects} />
+
+        <SkillsAndCredentials
+          skillGroups={skillGroups}
+          education={education}
+          certificates={certificates}
+        />
 
         <footer className="border-t border-line py-5 text-xs text-secondary">
           Career history is based on the approved portfolio roadmap.

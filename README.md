@@ -23,7 +23,14 @@ The approved draft schema is:
 
 - `Profile`: `name`, `title`, `company`, `location`, `statement`, `yearsExperience` (short text, e.g. `5+`), `email`, optional `githubUrl`, `linkedinUrl`, and `cvFile` (asset).
 - `Project`: `title`, `slug`, `description` (Rich Text), `cover` (asset), `links` (Object), plus `context` (Rich Text), `role` (short text), `decisions` (Rich Text), `architecture` (Object), `stack` (short-text list), and `outcome` (Rich Text).
+- `SkillGroup`: `title` (short text), `items` (short-text list), and `order` (integer).
+- `Education`: `degree`, `institution`, `startYear`, `endYear`, and optional `detail` (short text).
+- `Certificate`: `title` (short text).
 - Optional `BlogPost` (only when publishing blogs): `title`, `slug`, `date` (date), and `body` (Rich Text).
+
+Step 7 content types are optional until entries are published. Configure
+`CONTENTFUL_SKILL_GROUP_CONTENT_TYPE_ID`, `CONTENTFUL_EDUCATION_CONTENT_TYPE_ID`,
+and `CONTENTFUL_CERTIFICATE_CONTENT_TYPE_ID` when those draft models are created.
 
 Rich Text, assets, links, and architecture are preserved as Contentful JSON by the client. Architecture field values must contain only components and paths confirmed by Mostafa.
 
