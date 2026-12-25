@@ -281,18 +281,26 @@ function optionalStringListField(
   return value;
 }
 
-function requiredNumberField(
+function requiredIntegerField(
   fields: Record<string, unknown>,
   name: string,
   modelName: ContentfulModel,
 ): number {
   const value = fields[name];
+  const parsedValue =
+    typeof value === "number"
+      ? value
+      : typeof value === "string" && /^-?\d+$/.test(value.trim())
+        ? Number(value)
+        : Number.NaN;
 
-  if (typeof value !== "number" || !Number.isFinite(value)) {
-    throw new Error(`Contentful ${modelName} entry is missing its ${name} field.`);
+  if (!Number.isSafeInteger(parsedValue)) {
+    throw new Error(
+      `Contentful ${modelName} field ${name} must be an integer or integer string.`,
+    );
   }
 
-  return value;
+  return parsedValue;
 }
 
 function parseProfileFields(value: unknown): ProfileFields {
@@ -358,7 +366,7 @@ function parseSkillGroupFields(value: unknown): SkillGroupFields {
   return {
     title: requiredStringField(value, "title", "SkillGroup"),
     items: optionalStringListField(value, "items", "SkillGroup") ?? [],
-    order: requiredNumberField(value, "order", "SkillGroup"),
+    order: requiredIntegerField(value, "order", "SkillGroup"),
   };
 }
 
@@ -370,8 +378,8 @@ function parseEducationFields(value: unknown): EducationFields {
   return {
     degree: requiredStringField(value, "degree", "Education"),
     institution: requiredStringField(value, "institution", "Education"),
-    startYear: requiredNumberField(value, "startYear", "Education"),
-    endYear: requiredNumberField(value, "endYear", "Education"),
+    startYear: requiredIntegerField(value, "startYear", "Education"),
+    endYear: requiredIntegerField(value, "endYear", "Education"),
     detail: optionalStringField(value, "detail", "Education"),
   };
 }

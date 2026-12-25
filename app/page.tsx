@@ -74,6 +74,12 @@ export default async function Home() {
               >
                 Projects
               </a>
+              <a
+                href="#skills"
+                className="inline-flex min-h-12 items-center justify-center rounded-md border border-line px-5 font-medium text-ink transition-colors hover:border-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+              >
+                Skills
+              </a>
               <button
                 type="button"
                 disabled
