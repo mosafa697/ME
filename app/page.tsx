@@ -1,4 +1,4 @@
-import { HeroMap } from "./hero-map";
+import { ExperienceTimeline } from "./experience-timeline";
 import { ProjectList } from "./project-list";
 import { ThemeToggle } from "./theme-toggle";
 import { getProfiles, getProjects } from "../lib/contentful";
@@ -75,14 +75,13 @@ export default async function Home() {
             </p>
           </div>
 
-          <HeroMap />
+          <ExperienceTimeline />
         </section>
 
         <ProjectList projects={projects} />
 
         <footer className="border-t border-line py-5 text-xs text-secondary">
-          EMS architecture is a draft. No system components or request flow are
-          shown until confirmed.
+          Career history is based on the approved portfolio roadmap.
         </footer>
       </div>
     </main>
