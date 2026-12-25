@@ -40,14 +40,14 @@ Work through one step at a time. For each step: implement only its scope, run th
 - [ ] Use provided links only; request missing repository URLs.
 - [ ] Review, commit, then mark done with the commit hash.
 
-## Step 6 — Experience timeline (pending)
+## Step 6 — Experience timeline (done)
 
-- [ ] Add VOIS — Senior Full Stack Engineer, Feb 2026 to present.
-- [ ] Add Wakeb — Backend Developer, Jun 2025 to Feb 2026.
-- [ ] Add Speero KSA — Backend Developer (remote), Jan 2024 to Jun 2025.
-- [ ] Add IKEN Technology — Software Engineer, Oct 2022 to Dec 2023.
-- [ ] Add IKEN Technology — Full Stack Developer, Sep 2019 to May 2020.
-- [ ] Review, commit, then mark done with the commit hash.
+- [x] Add VOIS — Senior Full Stack Engineer, Feb 2026 to present.
+- [x] Add Wakeb — Backend Developer, Jun 2025 to Feb 2026.
+- [x] Add Speero KSA — Backend Developer (remote), Jan 2024 to Jun 2025.
+- [x] Add IKEN Technology — Software Engineer, Oct 2022 to Dec 2023.
+- [x] Add IKEN Technology — Full Stack Developer, Sep 2019 to May 2020.
+- [x] Reviewed and committed as `131f469`.
 
 ## Step 7 — Skills, education, and certificate (pending)
 
