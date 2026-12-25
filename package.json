@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "lint": "eslint"
+    "lint": "eslint",
+    "deploy": "npx --yes wrangler@4.68.0 deploy",
+    "preview": "npm run build && npx --yes wrangler@4.68.0 dev"
   },
   "dependencies": {
     "next": "16.5.3",

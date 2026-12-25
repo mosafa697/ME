@@ -39,13 +39,45 @@ Rich Text, assets, links, and architecture are preserved as Contentful JSON by t
 
 See [PORTFOLIO-ROADMAP.md](./PORTFOLIO-ROADMAP.md) for the step-by-step implementation checklist.
 
-## Checks and deployment
+## Checks
 
 ```bash
 npm run lint
 npm run build
 ```
 
-The build creates a static site in `out/`. Deploy the contents of that directory to your static hosting provider. This project uses `output: "export"` and unoptimized `next/image` so it does not require a Next.js server or image optimization service at runtime.
+## Deploy to Cloudflare Workers Builds
+
+This is a Next.js static export. `npm run build` renders the site into `out/`,
+and `wrangler.jsonc` configures an assets-only Worker to serve that directory.
+The explicit Wrangler config prevents Next.js framework autoconfiguration from
+adding a server adapter that this static site does not need.
+
+In Workers Builds, connect this repository to a Worker named
+`mostafa-magdy-portfolio` (it must match the `name` in `wrangler.jsonc`) and set:
+
+- **Build command:** `npm run build`
+- **Deploy command:** `npm run deploy`
+
+Add these under **Settings > Build > Build variables and secrets** so Contentful
+entries are available during static generation:
+
+- `CONTENTFUL_SPACE_ID`
+- `CONTENTFUL_DELIVERY_TOKEN` (mark as a secret)
+- `CONTENTFUL_ENVIRONMENT`
+- `CONTENTFUL_PROFILE_CONTENT_TYPE_ID`
+- `CONTENTFUL_PROJECT_CONTENT_TYPE_ID`
+- `CONTENTFUL_SKILL_GROUP_CONTENT_TYPE_ID`
+- `CONTENTFUL_EDUCATION_CONTENT_TYPE_ID`
+- `CONTENTFUL_CERTIFICATE_CONTENT_TYPE_ID`
+
+Do not set the Delivery API token as a public/runtime variable. Contentful data
+is fetched during the build, so the deployed Worker does not need these values
+at runtime. Blog content type configuration remains optional.
+
+For a local Cloudflare preview, run `npm run preview`; this builds the export and
+serves it with Wrangler locally. The static export can also be hosted by other
+static hosting providers; it does not require a Next.js server or image
+optimization service at runtime.
 
 Features that require a server at request time, such as dynamic routes without generated parameters, are not available in this static-export setup.
