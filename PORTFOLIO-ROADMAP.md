@@ -58,11 +58,11 @@ Work through one step at a time. For each step: implement only its scope, run th
 - [x] Add Software Architecture Essentials certificate.
 - [x] Reviewed and committed as `c140592`.
 
-## Step 8 — Contact and profile links (pending)
+## Step 8 — Contact and profile links (done)
 
-- [ ] Add the supplied email and confirmed GitHub, LinkedIn, and CV links.
-- [ ] Keep missing links visibly pending; never point to fabricated URLs or a nonexistent CV file.
-- [ ] Review, commit, then mark done with the commit hash.
+- [x] Add the supplied email and confirmed GitHub, LinkedIn, and CV links.
+- [x] Keep missing links visibly pending; never point to fabricated URLs or a nonexistent CV file.
+- [x] Reviewed and committed as `d6f0ad2`.
 
 ## Step 9 — Optional Contentful blog (deferred; no posts yet)
 
