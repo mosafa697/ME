@@ -49,14 +49,14 @@ Work through one step at a time. For each step: implement only its scope, run th
 - [x] Add IKEN Technology — Full Stack Developer, Sep 2019 to May 2020.
 - [x] Reviewed and committed as `131f469`.
 
-## Step 7 — Skills, education, and certificate (pending)
+## Step 7 — Skills, education, and certificate (done)
 
-- [ ] Add Backend: Laravel, Node.js, Express; Frontend: React, Vue; Languages: JavaScript, PHP, Java.
-- [ ] Add Data: MySQL, PostgreSQL, SQL Server, MongoDB; Tools: Git, Docker, Windows Server.
-- [ ] Add Concepts: SOLID, OOP, MVC, design patterns, data structures; AI tools: GitHub Copilot, Claude Code, OpenCode. Do not use skill bars.
-- [ ] Add B.Sc. Computer Science, Helwan University (2015–2019), graduation project graded Excellent.
-- [ ] Add Software Architecture Essentials certificate.
-- [ ] Review, commit, then mark done with the commit hash.
+- [x] Add Backend: Laravel, Node.js, Express; Frontend: React, Vue; Languages: JavaScript, PHP, Java.
+- [x] Add Data: MySQL, PostgreSQL, SQL Server, MongoDB; Tools: Git, Docker, Windows Server.
+- [x] Add Concepts: SOLID, OOP, MVC, design patterns, data structures; AI tools: GitHub Copilot, Claude Code, OpenCode. No skill bars.
+- [x] Add B.Sc. Computer Science, Helwan University (2015–2019), graduation project graded Excellent.
+- [x] Add Software Architecture Essentials certificate.
+- [x] Reviewed and committed as `c140592`.
 
 ## Step 8 — Contact and profile links (pending)
 
