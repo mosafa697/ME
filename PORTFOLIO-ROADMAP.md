@@ -64,6 +64,14 @@ Work through one step at a time. For each step: implement only its scope, run th
 - [x] Keep missing links visibly pending; never point to fabricated URLs or a nonexistent CV file.
 - [x] Reviewed and committed as `d6f0ad2`.
 
+## Immediate next — Cloudflare Workers deployment (pending)
+
+- [ ] Connect this repository to Workers Builds using the production branch; make the Worker name match `mostafa-magdy-portfolio` in `wrangler.jsonc`.
+- [ ] Set the Workers Builds build command to `npm run build` and deploy command to `npm run deploy`.
+- [ ] Add the required Contentful values as build variables; mark `CONTENTFUL_DELIVERY_TOKEN` as a secret and do not expose it at runtime.
+- [ ] Deploy and verify the home page, project and skills content, CV link, and 404 behavior on the Worker URL.
+- [ ] Record the deployed URL and mark this task complete after review.
+
 ## Step 9 — Optional Contentful blog (deferred; no posts yet)
 
 - [ ] Only when blog posts are available, generate a static blog index and post pages from Contentful `BlogPost` entries (`title`, `slug`, `date`, `body`); no BlogPost model, entries, or environment variable are required for the portfolio until then.
