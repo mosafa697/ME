@@ -4,6 +4,7 @@ import { SkillsAndCredentials } from "./skills-and-credentials";
 import { ThemeToggle } from "./theme-toggle";
 import {
   getCertificates,
+  getCvUrl,
   getEducation,
   getProfiles,
   getProjects,
@@ -27,6 +28,7 @@ export default async function Home() {
   }
 
   const profile = profiles[0].fields;
+  const cvUrl = await getCvUrl(profile.cvFile);
 
   return (
     <main className="min-h-screen">
@@ -80,18 +82,33 @@ export default async function Home() {
               >
                 Skills
               </a>
-              <button
-                type="button"
-                disabled
-                aria-describedby="cv-status"
-                className="inline-flex min-h-12 cursor-not-allowed items-center justify-center gap-2 rounded-md border border-line px-5 text-sm font-medium text-secondary opacity-75"
-              >
-                Download CV
-                <span className="font-mono text-xs">PDF pending</span>
-              </button>
+              {cvUrl ? (
+                <a
+                  href={cvUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-describedby="cv-status"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-line px-5 text-sm font-medium text-ink transition-colors hover:border-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+                >
+                  Download CV
+                  <span className="font-mono text-xs">PDF · new tab</span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  aria-describedby="cv-status"
+                  className="inline-flex min-h-12 cursor-not-allowed items-center justify-center gap-2 rounded-md border border-line px-5 text-sm font-medium text-secondary opacity-75"
+                >
+                  Download CV
+                  <span className="font-mono text-xs">PDF pending</span>
+                </button>
+              )}
             </div>
             <p id="cv-status" className="sr-only">
-              Add a sanitized CV PDF to enable the download.
+              {cvUrl
+                ? "Opens the CV PDF in a new tab, where it can be downloaded."
+                : "Add a sanitized CV PDF to enable the download."}
             </p>
           </div>
 

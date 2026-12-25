@@ -31,6 +31,9 @@ The approved draft schema is:
 Step 7 content types are optional until entries are published. Configure
 `CONTENTFUL_SKILL_GROUP_CONTENT_TYPE_ID`, `CONTENTFUL_EDUCATION_CONTENT_TYPE_ID`,
 and `CONTENTFUL_CERTIFICATE_CONTENT_TYPE_ID` when those draft models are created.
+When the Profile `cvFile` links to a PDF asset, the build resolves its Contentful
+asset URL and enables the CV link; the PDF opens in a new tab for viewing or
+downloading.
 
 Rich Text, assets, links, and architecture are preserved as Contentful JSON by the client. Architecture field values must contain only components and paths confirmed by Mostafa.
 

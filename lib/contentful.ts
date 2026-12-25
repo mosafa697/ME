@@ -394,6 +394,99 @@ function parseCertificateFields(value: unknown): CertificateFields {
   };
 }
 
+function getAssetId(value: ContentfulValue): string {
+  if (!isContentfulObject(value) || !isContentfulObject(value.sys)) {
+    throw new Error("Contentful Profile cvFile must reference an Asset.");
+  }
+
+  const { sys } = value;
+  if (
+    sys.type !== "Link" ||
+    sys.linkType !== "Asset" ||
+    typeof sys.id !== "string" ||
+    sys.id.trim() === ""
+  ) {
+    throw new Error("Contentful Profile cvFile must reference an Asset.");
+  }
+
+  return sys.id;
+}
+
+function parseCvAssetUrl(value: unknown): string {
+  if (!isRecord(value) || !isRecord(value.fields)) {
+    throw new Error("Contentful CV asset response has invalid fields.");
+  }
+
+  const fileField = value.fields.file;
+  if (!isRecord(fileField)) {
+    throw new Error("Contentful CV asset is missing its file field.");
+  }
+
+  const file =
+    typeof fileField.url === "string"
+      ? fileField
+      : Object.values(fileField).find(
+        (localeFile): localeFile is Record<string, unknown> =>
+          isRecord(localeFile) && typeof localeFile.url === "string",
+      );
+
+  if (!file || typeof file.url !== "string") {
+    throw new Error("Contentful CV asset has no file URL.");
+  }
+  if (file.contentType !== "application/pdf") {
+    throw new Error("Contentful Profile cvFile must be a PDF asset.");
+  }
+
+  let url: URL;
+  try {
+    url = new URL(file.url.startsWith("//") ? `https:${file.url}` : file.url);
+  } catch {
+    throw new Error("Contentful CV asset has an invalid file URL.");
+  }
+
+  if (
+    url.protocol !== "https:" ||
+    !(url.hostname === "ctfassets.net" ||
+      url.hostname.endsWith(".ctfassets.net"))
+  ) {
+    throw new Error("Contentful CV asset URL must use the HTTPS Contentful CDN.");
+  }
+
+  return url.toString();
+}
+
+export async function getCvUrl(
+  cvFile: ContentfulValue | undefined,
+): Promise<string | undefined> {
+  if (cvFile === undefined) {
+    return undefined;
+  }
+
+  const spaceId = requiredEnvironmentVariable("CONTENTFUL_SPACE_ID");
+  const accessToken = requiredEnvironmentVariable("CONTENTFUL_DELIVERY_TOKEN");
+  const environment =
+    process.env.CONTENTFUL_ENVIRONMENT?.trim() || "master";
+  const assetId = getAssetId(cvFile);
+  const url = new URL(
+    `/spaces/${encodeURIComponent(spaceId)}/environments/${encodeURIComponent(environment)}/assets/${encodeURIComponent(assetId)}`,
+    contentfulApiUrl,
+  );
+  const response = await fetch(url, {
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+    },
+    cache: "force-cache",
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      `Contentful CV asset request failed with HTTP ${response.status}.`,
+    );
+  }
+
+  return parseCvAssetUrl(await response.json());
+}
+
 function parseCollection(value: unknown, modelName: ContentfulModel): ContentfulPage {
   if (!isRecord(value) || !Array.isArray(value.items)) {
     throw new Error(`Contentful ${modelName} response has an invalid items list.`);
