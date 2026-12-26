@@ -587,7 +587,7 @@ async function fetchPage(
     headers: {
       Authorization: `Bearer ${accessToken}`,
     },
-    cache: "force-cache",
+    next: { revalidate: 300 },
   });
 
   if (!response.ok) {

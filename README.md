@@ -81,3 +81,23 @@ static hosting providers; it does not require a Next.js server or image
 optimization service at runtime.
 
 Features that require a server at request time, such as dynamic routes without generated parameters, are not available in this static-export setup.
+
+## Refresh after Contentful updates
+
+This site is generated from Contentful during `npm run build`. Publishing or
+editing an entry does not change the deployed HTML immediately. To update the
+live site automatically:
+
+1. In Cloudflare, open **Workers & Pages > mostafa-magdy-portfolio > Settings > Builds**.
+2. Create or copy a Deploy Hook URL.
+3. In Contentful, open **Settings > Webhooks**, create a webhook, and set the
+   request URL to the Cloudflare Deploy Hook URL.
+4. Enable Contentful publish, unpublish, and delete events for the `Profile`,
+   `Project`, `SkillGroup`, `Education`, and `Certificate` content types.
+5. Use the `application/json` Contentful webhook format and trigger on Entry
+   and Asset events.
+
+Each trigger rebuilds and redeploys `out/`, so the new Contentful data replaces
+the static HTML. Browser refresh then shows the updated deployment. This is
+preferred over a short browser refresh interval because the Delivery API
+credentials remain build-only and the visitor site stays static.
