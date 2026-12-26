@@ -4,7 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:clean": "npm run clean && next dev",
+    "clean": "node -e \"require('fs').rmSync('.next',{recursive:true,force:true})\"",
     "build": "next build",
+    "build:clean": "npm run clean && next build",
     "lint": "eslint",
     "deploy": "npx --yes wrangler@4.68.0 deploy",
     "preview": "npm run build && npx --yes wrangler@4.68.0 dev"

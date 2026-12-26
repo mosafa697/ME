@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import type {
   ContentfulEntry,
   ContentfulObject,
@@ -61,38 +64,35 @@ function getString(
   return typeof value === "string" ? value : undefined;
 }
 
-function getProjectLinks(
+function getRepositoryUrl(
   links: ContentfulObject | undefined,
-): readonly { label: string; href: string }[] {
+): string | undefined {
   if (!links) {
-    return [];
+    return undefined;
   }
 
-  return Object.entries(links).flatMap(([key, value]) => {
-    if (typeof value !== "string") {
-      return [];
+  const entry = Object.entries(links).find(
+    ([key]) => /repository|repo|github/i.test(key),
+  );
+  if (!entry || typeof entry[1] !== "string") {
+    return undefined;
+  }
+
+  try {
+    const url = new URL(entry[1]);
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      return url.toString();
     }
+  } catch {
+    return undefined;
+  }
 
-    let url: URL;
-    try {
-      url = new URL(value);
-    } catch {
-      throw new Error(`Contentful Project link "${key}" must be a valid URL.`);
-    }
+  return undefined;
+}
 
-    if (url.protocol !== "https:" && url.protocol !== "http:") {
-      throw new Error(
-        `Contentful Project link "${key}" must use HTTP or HTTPS.`,
-      );
-    }
-
-    const label = key
-      .split(/[-_]/)
-      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-      .join(" ");
-
-    return [{ label, href: value }];
-  });
+function splitCatchLine(description: string): readonly [string, string] {
+  const match = description.match(/^(.{20,120}?[.!?])\s*([\s\S]*)$/);
+  return match ? [match[1].trim(), match[2].trim()] : [description, ""];
 }
 
 function getArchitectureLayers(
@@ -142,7 +142,6 @@ function ProjectDetails({
 
   if (
     !context &&
-    !fields.role &&
     !decisions &&
     !architectureLabel &&
     architectureLayers.length === 0 &&
@@ -159,14 +158,6 @@ function ProjectDetails({
             Context
           </dt>
           <dd className="mt-2 whitespace-pre-line text-sm leading-6">{context}</dd>
-        </div>
-      )}
-      {fields.role && (
-        <div>
-          <dt className="font-mono text-xs uppercase tracking-wide text-secondary">
-            Role
-          </dt>
-          <dd className="mt-2 text-sm leading-6">{fields.role}</dd>
         </div>
       )}
       {decisions && (
@@ -219,6 +210,10 @@ function ProjectDetails({
 }
 
 export function ProjectList({ projects }: ProjectListProps) {
+  const [openProjectId, setOpenProjectId] = useState<string | null>(
+    projects[0]?.sys.id ?? null,
+  );
+
   return (
     <section
       id="projects"
@@ -239,63 +234,106 @@ export function ProjectList({ projects }: ProjectListProps) {
           No published projects are available yet.
         </p>
       ) : (
-        <div className="divide-y divide-line">
+        <div className="mt-6 space-y-4">
           {projects.map((project) => {
             const description = richTextToText(project.fields.description);
-            const links = getProjectLinks(project.fields.links);
+            const repositoryUrl = getRepositoryUrl(project.fields.links);
+            const [catchLine, remainingDescription] =
+              splitCatchLine(description);
 
             return (
-              <article key={project.sys.id} className="py-8 sm:py-10">
-                <div className="flex flex-wrap items-baseline justify-between gap-3">
-                  <h3 className="text-2xl font-semibold">
-                    {project.fields.title}
-                  </h3>
-                  {project.fields.role && (
-                    <span className="font-mono text-xs uppercase tracking-wide text-secondary">
-                      {project.fields.role}
-                    </span>
-                  )}
-                </div>
-
-                {description && (
-                  <p className="mt-3 max-w-3xl whitespace-pre-line leading-7 text-secondary">
-                    {description}
-                  </p>
-                )}
-
-                {project.fields.stack && project.fields.stack.length > 0 && (
-                  <ul
-                    aria-label={`${project.fields.title} technology stack`}
-                    className="mt-4 flex flex-wrap gap-2"
-                  >
-                    {project.fields.stack.map((technology) => (
-                      <li
-                        key={technology}
-                        className="rounded border border-line px-2 py-1 font-mono text-xs text-secondary"
-                      >
-                        {technology}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                <ProjectDetails project={project} />
-
-                {links.length > 0 && (
-                  <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
-                    {links.map(({ label, href }) => (
-                      <li key={label}>
+              <details
+                key={project.sys.id}
+                open={openProjectId === project.sys.id}
+                onToggle={(event) => {
+                  if (event.currentTarget.open) {
+                    setOpenProjectId(project.sys.id);
+                  } else {
+                    setOpenProjectId((currentId) =>
+                      currentId === project.sys.id ? null : currentId,
+                    );
+                  }
+                }}
+                className="group overflow-hidden rounded-xl border border-line bg-surface"
+              >
+                <summary className="relative flex cursor-pointer list-none items-center gap-4 px-5 py-5 marker:hidden focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-link sm:px-6">
+                  <span className="absolute inset-y-5 left-0 w-1 rounded-r-full bg-link" />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {repositoryUrl ? (
                         <a
-                          href={href}
-                          className="text-sm font-medium text-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+                          href={repositoryUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="group/title text-xl font-semibold text-ink underline-offset-4 hover:text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link sm:text-2xl"
                         >
-                          {label}
+                          {project.fields.title}
+                          <span
+                            aria-hidden="true"
+                            className="ml-2 inline-block text-sm text-secondary transition-transform group-hover/title:-translate-y-0.5 group-hover/title:translate-x-0.5"
+                          >
+                            ↗
+                          </span>
                         </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </article>
+                      ) : (
+                        <h3 className="text-xl font-semibold sm:text-2xl">
+                          {project.fields.title}
+                        </h3>
+                      )}
+                      {project.fields.role && (
+                        <span className="rounded-full border border-amber/50 bg-amber/10 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wide text-ink">
+                          {project.fields.role}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    aria-hidden="true"
+                    className="shrink-0 rotate-0 text-secondary transition-transform group-open:rotate-180"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+
+                <div className="border-t border-line px-5 py-6 sm:px-6 sm:py-7">
+                  {catchLine && (
+                    <p className="max-w-4xl text-lg font-semibold leading-8 text-ink sm:text-xl">
+                      {catchLine}
+                    </p>
+                  )}
+                  {remainingDescription && (
+                    <p className="mt-2 max-w-4xl whitespace-pre-line leading-7 text-secondary">
+                      {remainingDescription}
+                    </p>
+                  )}
+
+                  {project.fields.stack && project.fields.stack.length > 0 && (
+                    <ul
+                      aria-label={`${project.fields.title} technology stack`}
+                      className="mt-5 flex flex-wrap gap-2"
+                    >
+                      {project.fields.stack.map((technology) => (
+                        <li
+                          key={technology}
+                          className="rounded-md border border-line bg-page px-2.5 py-1.5 font-mono text-xs font-medium text-secondary"
+                        >
+                          {technology}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <ProjectDetails project={project} />
+                </div>
+              </details>
             );
           })}
         </div>

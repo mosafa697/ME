@@ -1,4 +1,5 @@
 import { ExperienceTimeline } from "./experience-timeline";
+import { BackToTop } from "./back-to-top";
 import { ProjectList } from "./project-list";
 import { SkillsAndCredentials } from "./skills-and-credentials";
 import { ThemeToggle } from "./theme-toggle";
@@ -29,6 +30,21 @@ export default async function Home() {
 
   const profile = profiles[0].fields;
   const cvUrl = await getCvUrl(profile.cvFile);
+  const whatsappMessage = encodeURIComponent(
+    "Hi Mostafa, I'd like to discuss a project or opportunity.",
+  );
+  const whatsappNumber = profile.phone?.replace(/\D/g, "");
+  const whatsappUrl = whatsappNumber
+    ? `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`
+    : `https://wa.me/?text=${whatsappMessage}`;
+  const emailUrl =
+    `mailto:${profile.email}` +
+    "?subject=" +
+    encodeURIComponent("Project or opportunity") +
+    "&body=" +
+    encodeURIComponent(
+      "Hi Mostafa,\n\nI'd like to discuss a project or opportunity.\n\n",
+    );
 
   return (
     <main className="min-h-screen">
@@ -37,9 +53,36 @@ export default async function Home() {
           <a
             href="#home"
             aria-label="Mostafa Magdy Ahmed, home"
-            className="font-mono text-sm font-semibold tracking-tight text-link"
+            className="inline-flex items-center rounded-sm text-link focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link"
           >
-            MMA<span className="text-secondary">.DEV</span>
+            <svg
+              viewBox="0 0 82 32"
+              width="82"
+              height="32"
+              role="img"
+              aria-label="MMA"
+              className="block"
+            >
+              <title>MMA</title>
+              <g
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="square"
+                strokeLinejoin="bevel"
+              >
+                <path d="M4 26V6l8 12 8-12v20" />
+                <path d="M29 26V6l8 12 8-12v20" />
+                <path d="M53 26 62 6l9 20M57 19h10" />
+              </g>
+              <path
+                d="M18 2h3"
+                fill="none"
+                stroke="var(--amber)"
+                strokeWidth="3"
+                strokeLinecap="square"
+              />
+            </svg>
           </a>
           <nav
             aria-label="Main navigation"
@@ -113,7 +156,6 @@ export default async function Home() {
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-line px-5 text-sm font-medium text-ink transition-colors hover:border-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
                 >
                   Download CV
-                  <span className="font-mono text-xs">PDF · new tab</span>
                 </a>
               ) : (
                 <button
@@ -158,12 +200,22 @@ export default async function Home() {
               <h2 id="contact-title" className="mt-2 text-2xl font-semibold">
                 Let&apos;s connect
               </h2>
-              <a
-                href={`mailto:${profile.email}`}
-                className="mt-3 inline-flex min-h-10 items-center text-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
-              >
-                {profile.email}
-              </a>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <a
+                  href={emailUrl}
+                  className="inline-flex min-h-11 items-center justify-center rounded-md bg-link px-4 text-sm font-semibold text-page transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+                >
+                  Send email
+                </a>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center justify-center rounded-md border border-line px-4 text-sm font-semibold text-ink transition-colors hover:border-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
+                >
+                  WhatsApp
+                </a>
+              </div>
             </div>
 
             <nav aria-label="Contact and page links">
@@ -192,26 +244,6 @@ export default async function Home() {
                     </a>
                   </li>
                 )}
-                {cvUrl && (
-                  <li>
-                    <a
-                      href={cvUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex min-h-10 items-center text-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
-                    >
-                      CV
-                    </a>
-                  </li>
-                )}
-                <li>
-                  <a
-                    href="#home"
-                    className="inline-flex min-h-10 items-center text-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link"
-                  >
-                    Back to top
-                  </a>
-                </li>
               </ul>
             </nav>
           </div>
@@ -220,6 +252,7 @@ export default async function Home() {
           </p>
         </footer>
       </div>
+      <BackToTop />
     </main>
   );
 }

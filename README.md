@@ -21,7 +21,7 @@ Copy `.env.example` to `.env.local` and fill in the Space ID and Delivery API to
 
 The approved draft schema is:
 
-- `Profile`: `name`, `title`, `company`, `location`, `statement`, `yearsExperience` (short text, e.g. `5+`), `email`, optional `githubUrl`, `linkedinUrl`, and `cvFile` (asset).
+- `Profile`: `name`, `title`, `company`, `location`, `statement`, `yearsExperience` (short text, e.g. `5+`), `email`, optional `phone`, `githubUrl`, `linkedinUrl`, and `cvFile` (asset).
 - `Project`: `title`, `slug`, `description` (Rich Text), `cover` (asset), `links` (Object), plus `context` (Rich Text), `role` (short text), `decisions` (Rich Text), `architecture` (Object), `stack` (short-text list), and `outcome` (Rich Text).
 - `SkillGroup`: `title` (short text), `items` (short-text list), and `order` (integer).
 - `Education`: `degree`, `institution`, `startYear`, `endYear`, and optional `detail` (short text).

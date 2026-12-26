@@ -31,6 +31,7 @@ export interface ProfileFields {
   statement: string;
   yearsExperience: string;
   email: string;
+  phone?: string;
   githubUrl?: string;
   linkedinUrl?: string;
   cvFile?: ContentfulValue;
@@ -342,6 +343,7 @@ function parseProfileFields(value: unknown): ProfileFields {
     statement: requiredStringField(value, "statement", "Profile"),
     yearsExperience: requiredStringField(value, "yearsExperience", "Profile"),
     email: requiredStringField(value, "email", "Profile"),
+    phone: optionalStringField(value, "phone", "Profile"),
     githubUrl: optionalHttpUrlField(value, "githubUrl", "Profile"),
     linkedinUrl: optionalHttpUrlField(value, "linkedinUrl", "Profile"),
     cvFile: optionalContentfulField(value, "cvFile", "Profile"),
@@ -501,7 +503,7 @@ export async function getCvUrl(
     headers: {
       Authorization: `Bearer ${accessToken}`,
     },
-    cache: "force-cache",
+    next: { revalidate: 300 },
   });
 
   if (!response.ok) {
